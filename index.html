@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassen Fourati — Academic homepage</title>
+<meta name="claude:search" content="Full academic homepage for Hassen Fourati, Associate Professor at Université Grenoble Alpes / GIPSA-Lab. Sidebar navigation between a welcoming Home page, CV, Research activities, Supervising, Publications, Teaching activities, Responsabilities, and Open positions. Dense, text-rich university faculty page with a teal accent and serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f6; --surface:#ffffff; --ink:#1b2430; --ink-soft:#4b5665;
+    --accent:#0e6e6a; --accent-soft:#e3efee; --line:#dde3e7; --amber:#b5793a;
+    --font-display:"Fraunces", serif; --font-body:"Work Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141a1f; --surface:#1b232b; --ink:#e7edf0; --ink-soft:#aab5bf;
+      --accent:#49c3bb; --accent-soft:#1d2e2d; --line:#2b353d; --amber:#d9a365;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141a1f; --surface:#1b232b; --ink:#e7edf0; --ink-soft:#aab5bf;
+    --accent:#49c3bb; --accent-soft:#1d2e2d; --line:#2b353d; --amber:#d9a365; color-scheme: dark;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.6;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;text-wrap:balance;color:var(--ink);}
+  a{color:var(--accent);}
+  .layout{display:flex;min-height:100vh;}
+
+  nav.sidebar{
+    width:250px;flex:none;background:var(--surface);border-right:1px solid var(--line);
+    padding:28px 22px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  .brand{display:flex;flex-direction:column;gap:4px;}
+  .brand .name{font-family:var(--font-display);font-size:1.2rem;font-weight:600;line-height:1.25;}
+  .brand .title{font-size:0.82rem;color:var(--ink-soft);}
+  .navlist{display:flex;flex-direction:column;gap:2px;}
+  .navlist a{text-decoration:none;color:var(--ink-soft);font-size:0.92rem;font-weight:500;padding:8px 11px;border-radius:7px;transition:background .15s, color .15s;}
+  .navlist a:hover{background:var(--accent-soft);color:var(--ink);}
+  .navlist a.active{background:var(--accent-soft);color:var(--accent);}
+  .sidebar-foot{margin-top:auto;font-size:0.75rem;color:var(--ink-soft);}
+
+  main{flex:1;max-width:820px;padding:48px 48px 110px;}
+  section{display:none;}
+  section.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  .eyebrow{font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:600;margin-bottom:8px;}
+  h1.page-title{font-size:1.9rem;margin:0 0 6px;}
+  .lede{color:var(--ink-soft);font-size:1.02rem;max-width:66ch;margin:0 0 28px;}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:20px;}
+  .affil-line{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:0.92rem;color:var(--ink-soft);}
+  .affil-line svg{flex:none;margin-top:3px;color:var(--accent);}
+  .affil-line strong{color:var(--ink);font-weight:600;}
+
+  h2.sec-head{font-size:1.25rem;margin:34px 0 12px;}
+  h2.sec-head:first-of-type{margin-top:0;}
+  p.body-text{color:var(--ink-soft);font-size:0.94rem;max-width:72ch;}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 18px;}
+  .pill{font-size:0.76rem;background:var(--accent-soft);color:var(--accent);padding:4px 10px;border-radius:999px;font-weight:500;}
+
+  .entry-list{list-style:none;margin:0 0 6px;padding:0;}
+  .entry-list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:0.92rem;}
+  .entry-list li:last-child{border-bottom:none;}
+  .entry-list .meta{color:var(--ink-soft);font-size:0.85rem;}
+
+  .proj{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin-bottom:16px;}
+  .proj h3{font-size:1rem;margin:0 0 3px;font-family:var(--font-body);font-weight:600;}
+  .proj .meta{color:var(--ink-soft);font-size:0.85rem;}
+
+  .people-group h3{font-size:1.02rem;margin:26px 0 10px;color:var(--accent);}
+  .people-group h3:first-child{margin-top:0;}
+  .person{padding:9px 0;border-bottom:1px solid var(--line);font-size:0.92rem;}
+  .person:last-child{border-bottom:none;}
+  .person .role{color:var(--ink-soft);font-size:0.85rem;}
+
+  .pub-group h3{font-size:1.02rem;margin:28px 0 10px;color:var(--accent);}
+  .pub-group h3:first-child{margin-top:0;}
+  .pub-list{list-style:none;margin:0;padding:0;}
+  .pub-list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:0.9rem;line-height:1.55;}
+  .pub-list li:last-child{border-bottom:none;}
+
+  .placeholder{border:1.5px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:16px 18px;color:var(--ink-soft);font-size:0.88rem;margin:14px 0 22px;}
+  .placeholder-label{display:block;font-size:0.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700;margin-bottom:4px;}
+
+  footer.page-foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:0.78rem;color:var(--ink-soft);}
+
+  @media (max-width: 760px){
+    .layout{flex-direction:column;}
+    nav.sidebar{width:100%;height:auto;position:relative;flex-direction:row;align-items:center;flex-wrap:wrap;padding:16px 18px;gap:14px;}
+    .navlist{flex-direction:row;flex-wrap:wrap;}
+    .sidebar-foot{display:none;}
+    main{padding:30px 18px 64px;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site navigation">
+    <div class="brand">
+      <div class="name">Hassen Fourati</div>
+      <div class="title">Associate Professor · UGA</div>
+    </div>
+    <div class="navlist" id="navlist">
+      <a href="#home" data-section="home">Home</a>
+      <a href="#cv" data-section="cv">CV</a>
+      <a href="#research" data-section="research">Research activities</a>
+      <a href="#supervising" data-section="supervising">Supervising</a>
+      <a href="#publications" data-section="publications">Publications</a>
+      <a href="#teaching" data-section="teaching">Teaching activities</a>
+      <a href="#responsibilities" data-section="responsibilities">Responsabilities</a>
+      <a href="#openpositions" data-section="openpositions">Open positions</a>
+    </div>
+    <div class="sidebar-foot">GIPSA-Lab · DANCE team<br>Grenoble, France</div>
+  </nav>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home">
+      <div class="eyebrow">Welcoming page</div>
+      <h1 class="page-title">Hassen Fourati</h1>
+      <p class="lede">Associate Professor of Electrical Engineering, University Grenoble Alpes (UGA), Grenoble, France.</p>
+
+      <div class="card">
+        <div class="affil-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span><strong>Email:</strong> Hassen.Fourati@gipsa-lab.grenoble-inp.fr</span>
+        </div>
+        <div class="affil-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M13 21V11h6v10"/></svg>
+          <span><strong>Research Lab:</strong> GIPSA-Lab (UMR 5216 CNRS), Department of Automatic Control and Diagnostics, Dynamics and Control of Networks (DANCE) team.</span>
+        </div>
+        <div class="affil-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 2 5 5.5 5 9.5 5 15 12 22 12 22s7-7 7-12.5C19 5.5 16 2 12 2z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><strong>Address:</strong> GIPSA-Lab (Office B241), 11 rue des Mathématiques, Grenoble Campus BP46, F-38402 Saint-Martin-d'Hères Cedex, France.</span>
+        </div>
+        <div class="affil-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span><strong>Phone:</strong> + 33 (0) 4 76 82 64 25</span>
+        </div>
+        <div class="affil-line" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M13 21V11h6v10"/></svg>
+          <span><strong>Teaching Department:</strong> University Institute of Technology 1 (IUT 1), Electrical Engineering &amp; Industrial Computing Department (GEII).</span>
+        </div>
+        <div class="affil-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 2 5 5.5 5 9.5 5 15 12 22 12 22s7-7 7-12.5C19 5.5 16 2 12 2z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><strong>Address:</strong> IUT 1 Grenoble (Office B122), 151 rue de la Papeterie, 38400 Saint-Martin-d'Hères Cedex, France.</span>
+        </div>
+        <div class="affil-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span><strong>Phone:</strong> + 33 (0) 4 57 04 13 64</span>
+        </div>
+      </div>
+
+      <h2 class="sec-head">Welcome to my Homepage!</h2>
+      <p class="body-text">Here, I'm humbly sharing content regarding my research and teaching activities, responsibilities, some news and open positions and my future challenges.</p>
+
+      <h2 class="sec-head">Brief Biography</h2>
+      <p class="body-text">Dr. Hassen Fourati was born on March 5, 1983, in Sfax, the beautiful Mediterranean city of Tunisia. He obtained his Baccalauréat in Mathematics in June 2001. In June 2006, he graduated from the National Engineering School of Sfax (ENIS), Tunisia, with an Engineering degree in Electrical Engineering, specializing in Automatic Control. The following year, in July 2007, he received a Master's degree in Automatic Control from the University Claude Bernard Lyon 1 (UCBL 1), France. In November 2010, he was awarded a PhD in Automatic Control and Electronics from the University of Strasbourg (Unistra), France. Between September 2010 and August 2011, he served as an Assistant Professor at the University of Reims Champagne-Ardenne (URCA). Since September 2011, he is appointed as Associate Professor of Electrical Engineering (61st Section CNU) at the University Grenoble Alpes (UGA), France.</p>
+
+      <footer class="page-foot">Hassen Fourati · GIPSA-Lab, Université Grenoble Alpes</footer>
+    </section>
+
+    <!-- CV -->
+    <section id="cv">
+      <div class="eyebrow">Curriculum vitae</div>
+      <h1 class="page-title">CV</h1>
+
+      <h2 class="sec-head">Positions</h2>
+      <ul class="entry-list">
+        <li><strong>2011–present:</strong> Associate Professor, University Grenoble Alpes (UGA), Grenoble, France.</li>
+        <li><strong>2010–2011:</strong> Assistant Professor (ATER), University of Reims Champagne-Ardenne (URCA), Reims, France.</li>
+        <li><strong>2007–2010:</strong> PhD, University of Strasbourg (Unistra), Strasbourg, France.</li>
+        <li><strong>2007–2010:</strong> Lecturer, University of Reims Champagne-Ardenne (URCA), Reims, France.</li>
+      </ul>
+
+      <h2 class="sec-head">Education</h2>
+      <ul class="entry-list">
+        <li><strong>Nov. 2010:</strong> PhD in Automatic Control and Electronics, University of Strasbourg (Unistra), Strasbourg, France.</li>
+        <li><strong>Jul. 2007:</strong> Master 2 in Automatic Control, University Claude Bernard Lyon 1 (UCBL 1), Lyon, France.</li>
+        <li><strong>Jun. 2006:</strong> Electrical Engineering Degree, National School of Engineers of Sfax (ENIS), Sfax, Tunisia.</li>
+        <li><strong>Jun. 2001:</strong> Baccalaureate in Mathematics, Sfax, Tunisia.</li>
+      </ul>
+
+      <h2 class="sec-head">Rewards and promotions</h2>
+      <ul class="entry-list">
+        <li>Pedagogy and research award (Prime individuelle (C3), Régime Indemnitaire des Personnels Enseignants et Chercheurs (RIPEC)), 2025-2028.</li>
+        <li>Pedagogy and research award (Prime d'Encadrement Doctoral et de Recherche (PEDR)), 2021-2025.</li>
+        <li>National promotion to the rank of "Maître de Conférences Hors Classe (MCF HC)", since 2024.</li>
+      </ul>
+    </section>
+
+    <!-- RESEARCH ACTIVITIES -->
+    <section id="research">
+      <div class="eyebrow">Research activities</div>
+      <h1 class="page-title">Research activities</h1>
+
+      <h2 class="sec-head">Research keywords</h2>
+      <div class="pill-row">
+        <span class="pill">State estimation theory</span><span class="pill">Inertial/magnetic navigation</span>
+        <span class="pill">Kalman filtering</span><span class="pill">Cyber-physical security</span>
+        <span class="pill">Active defense</span><span class="pill">AI in navigation &amp; mobility</span>
+        <span class="pill">Bearings-only target motion analysis</span><span class="pill">Navigation under cosmic radiation</span>
+        <span class="pill">Traffic state estimation</span><span class="pill">Large scale multimodal mobility networks</span>
+        <span class="pill">Shape estimation of continuum robots</span><span class="pill">Control of physical systems</span>
+      </div>
+
+      <h2 class="sec-head">Summary of research work</h2>
+
+      <h3 style="font-size:1.02rem;">1. Key challenges in navigation and their solutions</h3>
+      <p class="body-text">My research centers on advancing the field of navigation and estimation, with a particular focus on addressing the fundamental challenges that arise in real-world applications. I investigate attitude estimation, exploring both theoretical frameworks and practical solutions that improve the accuracy and reliability of rigid-body orientation measurements. This includes estimation using low-cost magnetic, angular rate, and gravity (MARG) sensors, either from standalone IMUs or integrated within smartphones, and energy-aware adaptive attitude estimation approaches that optimize performance under constrained resources. I also explore learning-based noise covariance matrix adaptation in Kalman filters for inertial navigation, enabling dynamic tuning of filter parameters to enhance robustness in uncertain and noisy environments. In addition, my research investigates learning-based mitigation of soft error effects on Kalman filter processing, as well as soft error assessment of attitude estimation algorithms running on resource-constrained devices under neutron radiation, ensuring resilience in harsh operational conditions. Beyond attitude, my research addresses velocity and position estimation in dynamic environments, including inertial velocity estimation for indoor navigation through magnetic gradient-based Kalman filters and learning models, pedestrian navigation using foot-mounted MARG sensors, and dead-reckoning techniques for marine animals, applying inertial navigation concepts to biological movement tracking. I also develop approaches for position, velocity, and attitude estimation based on MARG and position measurements under unknown inputs and outputs, maintaining navigation accuracy in partially observable, uncertain, and dynamically disturbed systems.</p>
+
+      <h3 style="font-size:1.02rem;">2. Modeling, estimation, and classification in urban and multimodal mobility systems</h3>
+      <p class="body-text">Recent research in urban transportation systems and traffic modeling emphasizes the integration of sensor-based monitoring, estimation and prediction techniques, machine learning, and data-driven estimation frameworks to enhance mobility, efficiency, and sustainability. In the domain of transportation mode detection (TMD), combining inertial (3-axis accelerometer and gyroscope) and barometric sensors enables robust classification of multiple travel modes across diverse sensor placements. A filtering is often applied to preprocess inertial signals, while feature extraction and selection tailored to sensor placement improve classifier robustness for previously unseen users. Machine learning models, including support vector machines (SVM), random forests (RF), gradient boosting (GB), and deep learning networks, are employed for sequence modeling and mode prediction, highlighting the importance of temporal dynamics in inertial data. My research also focuses on smartphone-based TMD applications that employ these models using inertial and magnetic data, while omitting global positioning system (GPS) to reduce energy consumption and preserve privacy. End-to-end pipelines involve data preprocessing, feature normalization, classification, and real-time client-server communication, ensuring reliable deployment in urban environments. Building on these sensor-based and data-driven approaches at the individual level, my research extends to city-scale systems, where modeling and estimation are applied to large-scale multimodal mobility networks to optimize urban transportation. I am working in that area, focusing on methods to analyze, predict, and optimize urban mobility across multiple transportation modes. My first results concern public transit modeling and incentives for large gatherings, where a traveller mobility model simulates mode choice based on routing apps, transit fare, and service frequency, while accounting for congestion, transit and road capacity, wait times, and parking availability. Using this framework, optimization techniques are applied to identify incentive strategies that balance operational cost and user satisfaction, promoting sustainable public transit use and improving urban mobility under high-demand scenarios.</p>
+
+      <h3 style="font-size:1.02rem;">3. Cyber-physical security in navigation and active defense strategies</h3>
+      <p class="body-text">Recent developments in cyber-physical system (CPS) security for navigation and control applications highlight the necessity of integrating robust state estimation, resilient control design, and active defense mechanisms to maintain system integrity under cyber threats. In attitude estimation using MARG sensors, a secure estimation framework formulated on the special orthogonal group SO(3) has been proposed to mitigate the impact of false data injection (FDI) attacks on sensor measurements. This approach leverages an invariant extended Kalman filter (IEKF) with an optimized Kalman gain matrix designed to minimize the upper bound of the state estimation error covariance, ensuring accurate attitude reconstruction even in adversarial environments. Within vehicular control systems, analyses of zero-dynamics attacks have demonstrated that malicious inputs exploiting the system's internal model and unobservable subspaces can manipulate yaw rate and lateral acceleration without altering measurable outputs. Such stealthy perturbations emphasize the importance of observer-based detection schemes, redundant sensing architectures, and secure feedback design to preserve dynamic stability. Beyond passive protection, active defense strategies such as the Misleading Unauthorized Observer (MUO) technique introduce deceptive input–output signal modulation to disrupt unauthorized state estimation. By solving an optimization problem with undetectability constraints, the defender injects auxiliary control signals that increase the estimation error of eavesdropping observers while maintaining nominal system performance. Collectively, these advancements merge robust filtering, secure control theory, and adaptive deception techniques into a cohesive framework that enhances the resilience of modern navigation and vehicular CPS against sophisticated cyber-physical attacks.</p>
+
+      <h3 style="font-size:1.02rem;">4. Control problems in physical systems</h3>
+      <p class="body-text">My research focuses on advances in control systems that integrate predictive modeling, adaptive control, intelligent decision-making, and robust output-feedback synthesis to achieve high performance under uncertainty, dynamic disturbances, and nonlinearities. In industrial processes, such as phosphorite ore sintering, I investigate grey system-based predictive modeling for estimating the burn through point (BTP), combined with particle swarm optimization to synthesize real-time control laws. In aerospace, my work on adaptive control for spacecraft motion trajectories employs linearized nonlinear dynamics and the second Lyapunov method, with cascaded adaptation and feedback loops ensuring high-fidelity tracking and convergence of steady-state errors. In mobile robotics, I develop minimal rule-based fuzzy logic controllers for path planning and obstacle avoidance, combining goal-directed navigation with proactive collision avoidance. For switched linear and large-scale decentralized systems, my research designs robust H-infinity output-feedback controllers using descriptor redundancy, multiple Lyapunov functions, and linear matrix inequalities (LMIs) to ensure stability, disturbance attenuation, and tracking performance. Overall, my work demonstrates the integration of predictive, adaptive, and robust control to optimize performance, reliability, and resilience in industrial, aerospace, and robotic systems under complex and dynamic conditions.</p>
+
+      <h2 class="sec-head">Research projects</h2>
+      <p class="body-text">I have participated in numerous scientific projects at the local, national, and international levels, taking on responsibilities such as supervising postdoctoral researchers, PhD students, master's research students, and final-year engineering students' projects, as well as preparing project deliverables.</p>
+
+      <div class="proj"><h3>Improved bearings-only target motion analysis using AI tools (IMAnAI)</h3><p class="meta">International project · Funding: CEFIPRA Indo-French call + INRIA défis program + Naval Group funding · 2023–2027</p></div>
+      <div class="proj"><h3>Merging perception and quantitative measurements to assess quality of service in public transportation using machine learning (PercepTrans)</h3><p class="meta">International project · Funding: Campus France, Partenariat Hubert Curien Franco Sud-Africain (PHC PROTEA) · 2021–2023</p></div>
+      <div class="proj"><h3>Scale-freeback (SFB)</h3><p class="meta">International project · Funding: European Research Council (ERC) H2020-EU.1.1 · 2016–2022</p></div>
+      <div class="proj"><h3>Scalable proactive event-driven decision-making (SPEEDD)</h3><p class="meta">International project · Funding: FP7-ICT · 2014–2017</p></div>
+      <div class="proj"><h3>Continuous methods for the control of large networks (COCOON)</h3><p class="meta">National project · Funding: ANR AAPG 2022 · 2022–2027</p></div>
+      <div class="proj"><h3>Tachymètre magnéto-inertiel couplé vision (TMI-V)</h3><p class="meta">National project · Funding: Direction Générale de l'Armement (DGA), RAPID program · 2018–2022</p></div>
+      <div class="proj"><h3>Fusion autonome de capteurs optroniques-électromagnétiques-inertiels pour la navigation du système de combat aérien future (FAUCON) — Partie A : navigation et géolocalisation par vision</h3><p class="meta">Industrial project · Funding: Safran électronique &amp; défense - Thales avionics, Direction générale de l'armement (DGA) · 2021–2022</p></div>
+      <div class="proj"><h3>Enhancing surgery with deep learning-controlled continuum robots (INSPECT)</h3><p class="meta">Local project · Funding: Multidisciplinary Institute in Artificial Intelligence Grenoble Alpes (Chaire MIAI CLUSTER) · 2025–2029</p></div>
+      <div class="proj"><h3>Robots for real word interaction (BOOT)</h3><p class="meta">Local project · Funding: IDEX University Grenoble Alpes · 2022–2025</p></div>
+      <div class="proj"><h3>Détection fiable des modes de déplacement pour la navigation hybride en mobilité urbaine douce (MOBIDOU)</h3><p class="meta">Local project · Funding: Multidisciplinary Institute in Artificial Intelligence Grenoble Alpes (MIAI) · 2023–2025</p></div>
+      <div class="proj"><h3>AI and dynamical systems: new paradigms for control and robots (AIBot)</h3><p class="meta">Local project · Funding: Multidisciplinary Institute in Artificial Intelligence Grenoble Alpes (Chaire MIAI) · 2019–2023</p></div>
+      <div class="proj"><h3>Capture et analyse d'activités humaines par modules inertiels : vers une solution adaptée à la navigation multimodale urbaine intelligente (CAPTIMOVE)</h3><p class="meta">Local project · Funding: IDEX University Grenoble Alpes · 2019–2021</p></div>
+      <div class="proj"><h3>Plateforme expérimentale de modules inertiels pour la capture et l'analyse fine du mouvement humain pour une reconnaissance fiable des modes de transport utilisés (PLATEFORME)</h3><p class="meta">Local project · Funding: IDEX University Grenoble Alpes · 2020</p></div>
+      <div class="proj"><h3>Nanosatellite project: Advanced modelling and control of attitude dynamics for quantum communication (SPACE)</h3><p class="meta">Local project · Funding: IDEX University Grenoble Alpes · 2018–2019</p></div>
+      <div class="proj"><h3>Capture de mouvements humains par centrales inertielles/d'attitude et smartphones : Vers l'analyse d'anomalies neurologiques et fonctions motrices (POSTURE)</h3><p class="meta">Local project · Funding: IDEX University Grenoble Alpes · 2018</p></div>
+      <div class="proj"><h3>Localization techniques for pedestrian navigation based on inertial measurements in indoor environments (LOCATE-ME)</h3><p class="meta">Local project · Funding: LabEx Persyval-Lab University Grenoble Alpes · 2014–2015</p></div>
+      <div class="proj"><h3>Contrôle-commande des éoliennes offshore flottantes</h3><p class="meta">Industrial project · Funding: BW Ideol company · 2012</p></div>
+
+      <h2 class="sec-head">Platforms, Android applications, Databases &amp; Benchmarks</h2>
+      <ul class="entry-list">
+        <li><strong>[P1] GTL-V:</strong> Experimental platform for Grenoble Traffic Lab-Ville research. Developed and used as part of PhD student M. Rodriguez Vega's doctoral thesis (2017–2021).</li>
+        <li><strong>[A1] Senslogs:</strong> Android application for recording and storing data from all smartphone sensors (accelerometer, gyroscope, GPS, barometer, magnetometer, etc.). Developed and used as part of PhD student T. Michel's doctoral thesis (2014–2017).</li>
+        <li><strong>[A2] TyrAr, AmiAr, Login'AR:</strong> Geo-localized augmented-reality Android browser for three applications in indoor and outdoor navigation — TyrAr for improved attitude estimation, AmiAr for augmented reality in an apartment, and Login'AR for augmented reality in the INRIA Grenoble showroom. Developed during T. Michel's doctoral thesis (2014–2017).</li>
+        <li><strong>[A3] MOBIDOU:</strong> Android application that collects and consolidates readings from the smartphone's various sensors (accelerometer, gyroscope, GPS, magnetometer) into a single file, timestamped at acquisition. Processed data is analyzed by an offline classification algorithm estimating the proportions of urban travel modes used (public transport, bicycle, kick-scooter, walk) over a selected period. Developed and used by postdoctoral researcher I. Gharbi (2023–2025); a second version is currently in development.</li>
+        <li><strong>[DB1] PercepTrans Data:</strong> A database of raw IMU smartphone sensor data from 113 transportation trips in Johannesburg and Durban, South Africa, covering cars, minibus taxis, buses, and ride-hailing services, supporting analysis of vehicle dynamics and driving quality.</li>
+        <li><strong>[DB2] TMD-CAPTIMOVE:</strong> A database of inertial and pressure measurements from body-worn inertial units (accelerometer, gyroscope, GPS, pressure, Earth's magnetic field, etc.), recorded from 34 volunteers during a multimodal travel scenario (public transport, bicycle, kick-scooter, walk). Created by postdoctoral researcher F. Taia Alaoui (2019–2021).</li>
+        <li><strong>[B1] On Attitude Estimation with Smartphones (AOES):</strong> A benchmark for estimating smartphone attitude (3D orientation) using observers and Kalman filters, for geo-localized augmented reality applications. Developed during T. Michel's doctoral thesis (2014–2017).</li>
+      </ul>
+    </section>
+
+    <!-- SUPERVISING -->
+    <section id="supervising">
+      <div class="eyebrow">Supervising</div>
+      <h1 class="page-title">Supervising</h1>
+      <p class="body-text">My doctoral and scientific supervision has been closely aligned with my primary research interests, encompassing postdoctoral researchers, PhD students, master's research students, and final-year engineering students' projects.</p>
+
+      <div class="people-group">
+        <h3>Postdocs</h3>
+        <div class="person">Azad Artinian <span class="role">(co-supervised with Taha Chikhaoui, TIMC)</span> — Review of shape estimation methods in continuum robots for healthcare applications, 06/2025–08/2025.</div>
+        <div class="person">Ilhem Gharbi <span class="role">(co-supervised with Nicolas Vuillerme, LIG)</span> — Efficient on-device classification of urban mobility modes using smartphones, 11/2023–05/2025.</div>
+        <div class="person">Xiang Dai <span class="role">(co-supervised with Christophe Prieur, GIPSA-Lab)</span> — Invariant Kalman filtering for visual-inertial SLAM, 10/2021–09/2022.</div>
+        <div class="person">Fadoua (Ziyad) Taia-Alaoui <span class="role">(co-supervised with Nicolas Vuillerme (LIG), Alain Kibangou (GIPSA-Lab), and Bogdan Robu (GIPSA-Lab))</span> — Detection and classification of transportation modes using inertial and pressure measurements for intelligent urban multimodal navigation, 10/2019–05/2021.</div>
+      </div>
+
+      <div class="people-group">
+        <h3>PhD students</h3>
+        <div class="person">Yann Cauchepin <span class="role">(co-supervised with Alain Kibangou, GIPSA-Lab, and Adrien Nègre, Naval Group)</span> — AI-based non-linear estimation for underwater motion analysis, 12/2024–present.</div>
+        <div class="person">Omar Meebed <span class="role">(co-supervised with Alain Kibangou, GIPSA-Lab)</span> — Modelling and estimation for large scale multimodal mobility networks, 07/2024–present.</div>
+        <div class="person">Ghadeer Shaaban <span class="role">(co-supervised with Alain Kibangou and Christophe Prieur, GIPSA-Lab)</span> — Contributions to navigation under unknown input and cyber-physical security, 10/2022–09/2025.</div>
+        <div class="person">Tarso Kraemer Sarzi Sartori <span class="role">(co-supervised with Rodrigo Possamai Bastos, TIMA)</span> — Mitigation of radiation effects on attitude estimation processing for autonomous things, 10/2020–10/2023.</div>
+        <div class="person">Pierre Gogendeau <span class="role">(co-supervised with Serge Bernard, LIRMM, and Sylvain Bonhommeau, IFREMER)</span> — A smart multi-sensor system for marine animals with embedded geolocation, 09/2019–11/2022.</div>
+        <div class="person">Makia Zmitri <span class="role">(co-supervised with Christophe Prieur, GIPSA-Lab)</span> — Magnetometer array-based indoor navigation using Kalman filter, 10/2018–09/2021.</div>
+        <div class="person">Martin Rodriguez Vega <span class="role">(co-supervised with Carlos Canudas-de-Wit, GIPSA-Lab)</span> — Optimal sensor placement and density estimation in large-scale traffic networks, 10/2017–04/2021.</div>
+        <div class="person">Nigina Toktassynova <span class="role">(co-supervised with Batyrbek Suleimenov, Satbayev University)</span> — Simulation and research of control system of phosphorite ore sintering process, 09/2016–12/2021.</div>
+        <div class="person">Thibaud Michel <span class="role">(co-supervised with Nabil Layaida and Pierre Genevès, LIG)</span> — On mobile augmented reality applications based on geolocation, 11/2014–11/2017.</div>
+        <div class="person">Andres Ladino Lopez <span class="role">(co-supervised with Carlos Canudas-de-Wit and Alain Kibangou, GIPSA-Lab)</span> — Traffic state estimation and prediction in freeways and urban networks, 10/2014–03/2018.</div>
+        <div class="person">Aida Makni <span class="role">(co-supervised with Carlos Canudas-de-Wit and Alain Kibangou, GIPSA-Lab)</span> — Inertial-magnetic data fusion for attitude estimation of an accelerated rigid body under energy constraints, 10/2012–03/2016.</div>
+        <div class="person">Zarina Samigulina <span class="role">(co-supervised with Olga Shiryayeva, Satbayev University)</span> — Development of an intelligent complex objects management system, 09/2011–06/2014.</div>
+      </div>
+
+      <div class="people-group">
+        <h3>Master's students</h3>
+        <div class="person">Arold Gaborit <span class="role">(co-supervised with Taha Chikhaoui, TIMC)</span> — Shape/whole-body estimation of continuum robots, 02/2023–07/2023.</div>
+        <div class="person">Ghadeer Shaaban <span class="role">(co-supervised with Christophe Prieur, GIPSA-Lab)</span> — Q-learning-based noise covariance adaptation in Kalman filter for velocity estimation, 02/2022–07/2022.</div>
+        <div class="person">Mohamed Ghaly <span class="role">(co-supervised with Christophe Prieur, GIPSA-Lab)</span> — Tracking and localization using inertial visual and mapping information, 10/2020–02/2021.</div>
+        <div class="person">Syrine Baraket — Improving attitude dynamic estimation using sliding mode observer, 02/2019–07/2019.</div>
+        <div class="person">Makia Zmitri <span class="role">(co-supervised with Nicolas Vuillerme, LIG)</span> — On the use of inertial measurements and quaternion for human activities analysis, 03/2018–07/2018.</div>
+        <div class="person">Massinissa Boudraham <span class="role">(co-supervised with Pierre Genevès, LIG)</span> — Pedestrian navigation systems: analysis and comparative study, 02/2014–06/2014.</div>
+      </div>
+
+      <div class="people-group">
+        <h3>Final-year engineering students' projects</h3>
+        <div class="person">Jakob Zietsch <span class="role">(co-supervised with Pierre Genevès, LIG)</span> — Geo-localisation with smartphone based on fingerprinting, 03/2016–07/2016.</div>
+        <div class="person">Victor Maryama <span class="role">(co-supervised with Alain Kibangou, GIPSA-Lab)</span> — Modification of the blade pitch control system of a floating wind turbine for enhanced stability, 02/2012–06/2012.</div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <div class="eyebrow">Publications</div>
+      <h1 class="page-title">Publications</h1>
+      <p class="body-text">Since 2011, I have published regularly in collaboration with PhD students, faculty members, and researchers, both in France and abroad. A comprehensive list of my publications is accessible via my Google Scholar and HAL pages.</p>
+      <div class="placeholder">
+        <span class="placeholder-label">To complete</span>
+        Send me your Google Scholar and HAL profile links and I'll turn these two mentions into clickable links.
+      </div>
+
+      <div class="pub-group">
+        <h3>Peer-Reviewed International Journals</h3>
+        <ul class="pub-list">
+          <li>O. Meebed, H. Fourati, and A. Kibangou. Information Design for Optimal Urban Core Parking Utilization: A Virtual Occupancy Approach with Guaranteed Accessibility, <em>IEEE Transactions on Intelligent Transportation Systems</em>, submitted, Mar. 2026.</li>
+          <li>M. Minelli de Carvalho, L. H. Laurini, T. Kraemer Sarzi Sartori, H. Fourati, E. Atukpor, B. Cheymol, L. Naviner, and R. Possamai Bastos. TAPE: Technique for Mitigation of Soft Errors in Processing of Attitude Estimation Software, <em>Measurement Science and Technology</em>, submitted, Jun. 2026.</li>
+          <li>I. Gharbi, D. Faure-Vincent, H. Fourati, and N. Vuillerme. Frugal and optimized Smartphone-Based Green Transportation Mode Detection, <em>IEEE Sensors Journal</em>, submitted, Feb. 2026.</li>
+          <li>I. Gharbi, D. Faure-Vincent, H. Fourati, and N. Vuillerme. Towards Optimization of Inertial Sensors-based Green Transportation Mode Detection, <em>Transportation Research Interdisciplinary Perspectives</em>, submitted, Apr. 2025.</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, and C. Prieur. Attitude Estimation on SO(3) with Unknown Input, <em>International Journal of Robust and Nonlinear Control</em>, vol. 35, no. 17, pp. 7355-7366, Nov. 2025.</li>
+          <li>I. Gharbi, D. Faure-Vincent, H. Fourati, and N. Vuillerme. Android Application-based Automated Prediction for Green Transportation Mode Detection: Architecture, Challenges and Results, <em>Journal of Intelligent Transportation Systems: Technology, Planning, and Operations</em>, accepted, Oct. 2025.</li>
+          <li>F. Taia Alaoui, H. Fourati, A. Kibangou, B. Robu, and N. Vuillerme. Kick-scooters identification in the context of transportation mode detection using inertial sensors: methods and accuracy, <em>Journal of Intelligent Transportation Systems: Technology, Planning, and Operations</em>, vol. 29, no. 4, pp. 380-400, 2025.</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, C. Prieur, and M. Pirani. Cyber-Physical Security of Vehicles: Zero Dynamics Attacks Against Vehicle's Lateral Dynamics, <em>European Journal of Control</em>, vol. 86, pp. 101316, Nov. 2025. (Jointly presented at ECC, Thessaloniki, Greece, Jun. 2025)</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, and C. Prieur. Position, Velocity and Attitude Estimation Based on MARG and Position Measurements Under Unknown External Acceleration, <em>IEEE Control Systems Letters</em>, vol. 9, pp. 1423-1428, Jun. 2025. (Jointly presented at IEEE CDC, Rio de Janeiro, Brazil, Dec. 2025)</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, and C. Prieur. Active Defense Strategy in Cyber-Physical Systems: Misleading Unauthorized Observers, <em>IEEE Transactions on Control of Networks Systems</em>, vol. 12, no. 3, pp. 2404-2415, May 2025.</li>
+          <li>P. Gogendeau, S. Bonhommeau, H. Fourati, M. Julien, M. Contini, T. Chevrier, A. E. Nieblas, and S. Bernard. An Autonomous Surface Vehicle for Acoustic Tracking, Bathymetric and Photogrammetric Surveys, <em>Ocean Engineering</em>, vol. 331, pp. 121201, Apr. 2025.</li>
+          <li>I. Gharbi, F. Taia Alaoui, H. Fourati, N. Vuillerme, and Z. Zhou. Transportation Mode Detection Using Learning Methods and Self-Contained Sensors: Review, <em>Sensors</em>, vol. 24, no. 22, pp. 7369, Nov. 2024.</li>
+          <li>C. Huang, G. Hendeby, H. Fourati, C. Prieur, and I. Skog. MAINS: A Magnetic field aided inertial navigation system for indoor positioning, <em>IEEE Sensors Journal</em>, vol. 24, no. 9, pp. 15156-15166, May 2024.</li>
+          <li>J. Gava, T. Kraemer Sarzi, A. Hanneman, R. Garibotti, F. Moraes, N. Calazans, H. Fourati, R. Possamai Bastos, R. Reis, and L. Ost. Soft error assessment of attitude estimation algorithms running on resource-constrained devices under neutron radiation, <em>IEEE Transactions on Nuclear Science</em>, vol. 71, no. 8, Aug. 2024.</li>
+          <li>T. Kraemer Sarzi Sartori, H. Fourati, and R. Possamai Bastos. Learning-based mitigation of soft error effects on quaternion Kalman filter processing, <em>IEEE Sensors Journal</em>, vol. 24, no. 1, pp. 1079-1089, Jan. 2024.</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, and C. Prieur. MARG Sensor-based Attitude Estimation on SO(3) Under Unknown External Acceleration, <em>IEEE Control Systems Letters</em>, vol. 7, pp. 3795-3800, Dec. 2023. (Jointly presented at IEEE ACC, Toronto, Canada, Jul. 2024)</li>
+          <li>A. Justus Rajappa, P. Reiter, T. Kraemer Sarzi Sartori, L. H. Laurini, H. Fourati, S. Mercelis, J. Famaey, and R. Possamai Bastos. SMART: Selective MAC zero-optimization for neural network reliability under radiation, <em>Microelectronics Reliability</em>, vol. 150, pp. 115092, Nov. 2023.</li>
+          <li>T. Kraemer Sarzi Sartori, L. Laurini, H. Fourati, and R. Possamai Bastos. Effectiveness of attitude estimation processing approaches in tolerating radiation soft errors, <em>IEEE Transactions on Nuclear Science</em>, vol. 70, no. 8, pp. 1658-1665, Aug. 2023.</li>
+          <li>J. Wu, M. Wang, H. Fourati, H. Li, Y. Zhu, C. Zhang, Y. Jiang, X. Hu, and M. Liu. Generalized n-dimensional rigid registration: theory and application, <em>IEEE Transactions on Cybernetics</em>, vol. 53, no. 2, pp. 927-940, Feb. 2023.</li>
+          <li>Z. Zhou, Z. Zhang, S. Mo, J. Wu, and H. Fourati. Online calibrated, energy-aware and heading corrected pedestrian navigation with foot-mounted MARG sensors, <em>Measurement</em>, vol. 206, pp. 112268, Jan. 2023.</li>
+          <li>T. Kraemer Sarzi Sartori, H. Fourati, M. Letiche, and R. Possamai Bastos. Assessment of radiation effects on attitude estimation processing for autonomous things, <em>IEEE Transactions on Nuclear Science</em>, vol. 69, no. 7, pp. 1610-1617, Jul. 2022.</li>
+          <li>P. Gogendeau, S. Bonhommeau, H. Fourati, D. De Oliveira, V. Taillandier, A. Goharzadeh, and S. Bernard. Dead-reckoning configurations analysis for marine turtle context in a controlled environment, <em>IEEE Sensors Journal</em>, vol. 22, no. 12, pp. 12298-12306, Jun. 2022.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Dynamic density and flow reconstruction in large-scale urban networks using heterogeneous data sources, <em>Transportation Research Part C: Emerging Technologies</em>, vol. 137, pp. 103569, Apr. 2022.</li>
+          <li>M. Zmitri, H. Fourati, and C. Prieur. BiLSTM network-based extended Kalman filter for magnetic field gradient aided indoor navigation, <em>IEEE Sensors Journal</em>, vol. 22, no. 6, pp. 4781-4789, Mar. 2022.</li>
+          <li>F. Taia Alaoui, H. Fourati, A. Kibangou, B. Robu, and N. Vuillerme. Urban transportation mode detection from inertial and barometric data in pedestrian mobility, <em>IEEE Sensors Journal</em>, vol. 22, no. 6, pp. 4772-4780, Mar. 2022.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Average density estimation for urban traffic networks: application to the Grenoble network, <em>Transportation Research Part B: Methodological</em>, vol. 154, pp. 21-43, Dec. 2021.</li>
+          <li>N. Toktassynova, H. Fourati, and B. Suleimenov. Application of grey system theory to phosphorite sinter process: from modeling to control, <em>Asian Journal of Control</em>, vol. 23, no. 1, pp. 13-22, Jan. 2021.</li>
+          <li>M. Zmitri, H. Fourati, and C. Prieur. Magnetic field gradient-based EKF for velocity estimation in indoor navigation, <em>Sensors</em>, vol. 20, no. 20, pp. 5726, Oct. 2020.</li>
+          <li>N. Toktassynova, H. Fourati, and B. Suleimenov. Modelling and control structure of a phosphorite sinter process with grey system theory, <em>Journal of Grey System</em>, vol. 32, no. 2, pp. 150-166, Oct. 2020.</li>
+          <li>J. Wu, Z. Zhou, J. Chen, H. Fourati, and R. Li. Corrections to "Fast complementary filter for attitude estimation using low-cost MARG sensors", <em>IEEE Sensors Journal</em>, vol. 19, no. 24, pp. 12511-12511, Dec. 2019.</li>
+          <li>Z. Zhou, S. Mo, J. Wu, and H. Fourati. Behaviors classification base distance measuring system for pedestrians via a foot-mounted inertial sensor, <em>Asian Journal of Control</em>, vol. 21, no. 4, pp. 1483-1495, Jul. 2019.</li>
+          <li>A. Makni, A. Kibangou, and H. Fourati. Data fusion-based descriptor approach for attitude estimation under accelerated maneuvers, <em>Asian Journal of Control</em>, vol. 21, no. 4, pp. 1433-1442, Jul. 2019.</li>
+          <li>J. Wu, Z. Zhou, H. Fourati, and R. Li. Generalized linear quaternion complementary filter for attitude estimation from multisensor observations: an optimization approach, <em>IEEE Transactions on Automation Science and Engineering</em>, vol. 16, no. 3, pp. 1330-1343, Jul. 2019.</li>
+          <li>M. Zmitri, H. Fourati, and N. Vuillerme. Human activities and postures recognition: from inertial measurements to quaternion-based approaches, <em>Sensors</em>, vol. 19, no. 19, pp. 4058, Sep. 2019.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Location of turning ratio and flow sensors for flow reconstruction in large traffic networks, <em>Transportation Research Part B: Methodological</em>, vol. 121, pp. 21-40, Mar. 2019.</li>
+          <li>A. Labibian, Seid. H. Pourdakdoust, A. Alikhani, and H. Fourati. Development of a radiation-based heat model for satellite attitude determination, <em>Aerospace Science and Technology</em>, vol. 82-83, pp. 479-486, Nov. 2018.</li>
+          <li>J. Wu, Z. Zhou, H. Fourati, and M. Liu. Recursive linear continuous quaternion attitude estimator from vector observations, <em>IET Radar, Sonar &amp; Navigation</em>, vol. 12, no. 11, pp. 1196-1207, Nov. 2018.</li>
+          <li>D. Jabri, D. E. C. Belkhiat, and H. Fourati. Design of a decentralized tracking control for a class of switched large-scale systems, <em>Control Engineering and Applied Informatics</em>, vol. 20, no. 3, pp. 24-35, Sep. 2018.</li>
+          <li>J. Wu, Z. Zhou, H. Fourati, and Y. Cheng. A Super fast attitude determination algorithm with accelerometer and magnetometer, <em>IEEE Transactions on Consumer Electronics</em>, vol. 64, no. 3, pp. 375-381, Aug. 2018.</li>
+          <li>E. Kerstel, A. Gardelein, M. Barthelemy, The CSUG Team (H. Fourati et al.), M. Fink, S. Koduru Joshi and R. Ursin. Nanobob: a cubeSat mission concept for quantum communication experiments in an uplink configuration, <em>European Physical Journal Quantum Technology</em>, vol. 5, no. 6, pp. 1-30, Jun. 2018.</li>
+          <li>T. Michel, P. Genevès, H. Fourati, and N. Layaïda. Attitude estimation for indoor navigation and augmented reality with smartphones, <em>Pervasive and Mobile Computing</em>, vol. 46, pp. 96-121, Jun. 2018.</li>
+          <li>Z. Zhou, J. Wu, J. Wang, and H. Fourati. Optimal, recursive and sub-optimal linear solutions to attitude determination from vector observations for GNSS-accelerometer-magnetometer orientation measurement, <em>Remote Sensing</em>, vol. 10, no. 377, Mar. 2018.</li>
+          <li>J. Wu, Z. Zhou, B. Gao, R. Li, Y. Cheng, and H. Fourati. Fast linear quaternion attitude estimator using vector observations, <em>IEEE Transactions on Automation Science and Engineering</em>, vol. 15, no.1, pp. 307-319, Jan. 2018.</li>
+          <li>Z. Zhou, J. Wu, Y. Li, C. Fu, and H. Fourati. Critical issues on Kalman filter with colored and correlated system noises, <em>Asian Journal of Control</em>, vol. 19, no. 6, pp. 1905-1919, Nov. 2017.</li>
+          <li>J. Wu, Z. Zhou, R. Li, L. Yang, and H. Fourati. Attitude determination using a single sensor observation: analytic quaternion solutions and property discussion, <em>IET Science Measurement &amp; Technology</em>, vol. 11, no. 6, pp. 731-739, Sep. 2017.</li>
+          <li>A. Ladino, A. Kibangou, C. Canudas-de-Wit, and H. Fourati. A real time forecasting tool for dynamic travel time from clustered time series, <em>Transportation Research, Part C: Emerging Technologies</em>, vol. 80, pp. 216-238, Jul. 2017.</li>
+          <li>J. Wu, Z. Zhou, J. Chen, H. Fourati, and R. Li. Fast Complementary filter for attitude estimation using low-cost MARG sensors, <em>IEEE Sensors Journal</em>, vol. 16, no.18, pp. 6997-7007, Sep. 2016.</li>
+          <li>A. Makni, H. Fourati, and A. Y. Kibangou. Energy-aware adaptive attitude estimation under external acceleration for pedestrian navigation, <em>IEEE/ASME Transactions on Mechatronics</em>, vol. 21, no. 3, pp. 1366-1375, Jun. 2016.</li>
+          <li>Z. Samigulina, O. Shiryayeva, G. Samigulina, and H. Fourati. Adaptive control strategy-based reference model for spacecraft motion trajectory, <em>International Journal of Adaptive Control and Signal Processing</em>, vol. 29, no. 5, pp. 639-652, May 2015.</li>
+          <li>H. Fourati. Heterogeneous data fusion algorithm for pedestrian navigation via foot-mounted inertial measurement unit and complementary filter design, <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 64, no. 1, pp. 221-229, Jan. 2015.</li>
+          <li>Z. Samigulina, O. Shiryayeva, G. Samigulina, and H. Fourati. Robust control system for spacecraft motion trajectory, <em>European Journal of Pure and Applied Mathematics</em>, vol. 7, no 3, pp. 289-303, Jul. 2014.</li>
+          <li>H. Fourati, N. Manamanni, L. Afilal, and Y. Handrich. Complementary observer for body segments motion capturing by inertial and magnetic sensors, <em>IEEE/ASME Transactions on Mechatronics</em>, vol. 19, no. 1, pp. 149-157, Feb. 2014.</li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Peer-Reviewed International Conferences</h3>
+        <ul class="pub-list">
+          <li>O. Meebed, H. Fourati, and A. Kibangou. Optimizing Urban Mobility with Network-Assigned Modulation of Parking Occupancy, <em>IEEE ITSC</em>, Naples, Italy, Sep. 2026.</li>
+          <li>Y. Cauchepin, A. Kibangou, and H. Fourati. Constraint-Informed Neural Network–Enhanced EKF for Bearings-Only Target Motion Analysis, <em>IFAC World Congress (WC)</em>, Busan, Republic of Korea, Aug. 2026.</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, and C. Prieur. Secure MARG Sensor-based Attitude Estimation on SO(3) under Randomly Occurring False Data Injection Attacks, <em>European Control Conference (ECC)</em>, Thessaloniki, Greece, Jun. 2025.</li>
+          <li>O. Meebed, H. Fourati, and A. Kibangou. Evaluating incentives for public transit in large gatherings, <em>European Control Conference (ECC)</em>, Thessaloniki, Greece, Jun. 2025.</li>
+          <li>G. Shaaban, H. Fourati, C. Prieur, and A. Kibangou. Q-Learning-Based Noise Covariance Matrices Adaptation in Kalman Filter for Inertial Navigation, <em>IFAC MICNON</em>, Lyon, France, Sep. 2024.</li>
+          <li>G. Shaaban, H. Fourati, A. Kibangou, and C. Prieur. Gyro-Free Kalman Filter with Unknown Inputs for SO(3)-based Attitude Estimation, <em>IPIN</em>, Nuremberg, Germany, Oct. 2023.</li>
+          <li>A. Justus Rajappa, P. Reiter, T. Kraemer Sarzi Sartori, L. H. Laurini, H. Fourati, S. Mercelis, P. Hellinckx, and R. Possamai Bastos. SMART: Selective MAC zero-optimzation for neural network reliability under radiation, <em>ESREF</em>, Toulouse, France, Oct. 2023.</li>
+          <li>J. Gava, T. Kraemer Sarzi, A. Hanneman, R. Garibotti, N. Calazans, H. Fourati, R. Possamai Bastos, R. Reis, and L. Ost. Soft error assessment of attitude estimation algorithms running in a resource-constrained device under neutron radiation, <em>RADECS</em>, Toulouse, France, Sep. 2023.</li>
+          <li>X. Dai, H. Fourati, and C. Prieur. A dynamic grid-based Q-learning for noise covariance adaptation in EKF and its application in navigation, <em>IEEE CDC</em>, Cancun, Mexico, Dec. 2022.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. A Route-based Method for Turning Ratio Estimation: Application to the Grenoble Downtown Traffic Flow and Density Reconstruction, <em>IEEE CDC</em>, Cancun, Mexico, Dec. 2022.</li>
+          <li>H. Batti, C. Ben Jabeur, H. Fourati, and H. Seddik. Fuzzy logic-based control for autonomous mobile robot navigation and obstacles avoidance, <em>ITSIS</em>, Paris, France, Jul. 2022.</li>
+          <li>T. Kraemer Sarzi Sartori, H. Fourati, A. Justus Rajappa, P. Reiter, and R. Possamai Bastos. Effectiveness of attitude estimation processing approaches in tolerating radiation soft errors, <em>RADECS</em>, Venice, Italy, Oct. 2022.</li>
+          <li>X. Dai, V. Nateghi, H. Fourati and C. Prieur. Q-learning-based noise covariance adaptation in Kalman filter for MARG sensors attitude estimation, <em>IEEE INERTIAL</em>, Avignon, France, May 2022.</li>
+          <li>P. Gogendeau, S. Bonhommeau, H. Fourati, M. Renovell, F. Soulier, D. de Oliveira, and S. Benard. Dead-reckoning for marine animals: trade-offs between estimation accuracy and power consumption, <em>International Bio-logging Science Symposium (BLS)</em>, Honolulu, Hawaii, Oct. 2021.</li>
+          <li>J. P. Brum, T. Kraemer Sarzi Sartori, J. Lin, M. Trindade, H. Fourati, R. Velazco and R. Possamai Bastos. Evaluation of attitude estimation algorithm under soft error effects, <em>IEEE LATS</em>, Punta del Este, Uruguay, Oct. 2021.</li>
+          <li>T. Kraemer Sarzi Sartori, H. Fourati, M. Garay Trindade, M. Cueto, R. Possamai Bastos. Assessment of attitude estimation in on-board processing system under neutron radiation, <em>RADECS</em>, Vienna, Austria, Sep. 2021.</li>
+          <li>J. Wu, Z. Zhou, H. Fourati, and M. Liu. Lasso Wahba's problem and Its analytical solution for spacecraft attitude determination, <em>IEEE CASE</em>, Lyon, France, Aug. 2021.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Flow and density estimation in Grenoble using real data, <em>ITISE</em>, Gran Canaria, Spain, Jul. 2021.</li>
+          <li>F. Taia Alaoui, H. Fourati, A. Kibangou, B. Robu, and N. Vuillerme. Kick-scooters detection in sensor-based transportation mode classification methods, <em>IFAC CTS</em>, Lille, France, Jun. 2021.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Urban network traffic state estimation using a data-based approach, <em>IFAC CTS</em>, Lille, France, Jun. 2021.</li>
+          <li>M. Zmitri, H. Fourati, and C. Prieur. Inertial velocity estimation for indoor navigation through magnetic gradient-based EKF and LSTM learning model, <em>IEEE/RSJ IROS</em>, Las Vegas, USA, Oct. 2020.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Average density detectability in traffic networks using virtual road divisions, <em>IFAC World Congress (WC)</em>, Berlin, Germany, Jul. 2020.</li>
+          <li>M. Zmitri, H. Fourati, and C. Prieur. Improving inertial velocity estimation through magnetic field gradient-based extended Kalman filter, <em>IPIN</em>, Pisa, Italy, Sep. 2019.</li>
+          <li>N. Toktassynova, H. Fourati, and B. Suleimenov. Grey forecasting model and particle swarm-based control of a phosphorite sinter process, <em>ICCAD</em>, Grenoble, France, Jul. 2019.</li>
+          <li>J. Wu, Z. Zhou, M. Song, H. Fourati, and M. Liu. Convexity analysis of optimization framework of attitude determination from vector observations, <em>CoDIT</em>, Paris, France, Apr. 2019.</li>
+          <li>M. Rodriguez-Vega, C. Canudas-de-Wit, and H. Fourati. Joint flow and density reconstruction in large traffic networks using partial turning ratio information, <em>IEEE CDC</em>, Miami, USA, Dec. 2018.</li>
+          <li>Z. Zhang, Z. Zhou, J. Wu, S. Du, and H. Fourati. Fast linear attitude estimation and angular rate generation, <em>IPIN</em>, Nantes, France, Sep. 2018.</li>
+          <li>A. Ladino, C. Canudas-de-Wit, A. Kibangou, H. Fourati, and M. Rodriguez-Vega. Density and flow reconstruction in urban traffic networks using heterogeneous data sources, <em>ECC</em>, Limassol, Cyprus, Jun. 2018.</li>
+          <li>T. Michel, H. Fourati, P. Genevès, and N. Layaïda. On attitude estimation with smartphones, <em>IEEE PerCom</em>, Kona, Hawaii, USA, Mar. 2017.</li>
+          <li>A. Ladino, A. Kibangou, H. Fourati, and C. Canudas de Wit. Travel time forecasting from clustered time series via optimal fusion strategy, <em>ECC</em>, Alborg, Denmark, Jun. 2016.</li>
+          <li>T. Michel, H. Fourati, P. Genevès, and N. Layaïda. A comparative analysis of attitude estimation for pedestrian navigation with smartphones, <em>IPIN</em>, Banff, Alberta, Canada, Oct. 2015.</li>
+          <li>A. Makni, A. Y. Kibangou, and H. Fourati. Descriptor approach for attitude estimation, <em>IEEE CCA</em>, Sydney, Australia, Sep. 2015.</li>
+          <li>D. E. C. Belkhiat, S. E. A. Chouaba, H. Fourati, and D. Jabri. Design of a robust observer-based FDI scheme for a class of switched systems subject to sensor faults, <em>CEIT</em>, Tlemcen, Algeria, May 2015.</li>
+          <li>D. E. C. Belkhiat, D. Jabri, and H. Fourati. Design of a robust tracking PD controller for a class of switched linear systems with external disturbances, <em>IFAC World Congress (WC)</em>, Cap Town, South Africa, Aug. 2014.</li>
+          <li>A. Makni, H. Fourati, and A. Kibangou. Adaptive Kalman filter for MEMS-IMU based attitude estimation under external acceleration and parsimonious use of gyroscopes, <em>ECC</em>, Strasbourg, France, Jun. 2014.</li>
+          <li>D. E. C. Belkhiat, D. Jabri, and H. Fourati. Robust tracking control design for a class of switched linear systems using descriptor redundancy approach, <em>ECC</em>, Strasbourg, France, Jun. 2014.</li>
+          <li>H. Fourati, N. Manamanni, L. Afilal, and Y. Handrich. Position estimation approach by complementary filter-aided IMU for indoor environment, <em>ECC</em>, Zurich, Switzerland, Jul. 2013.</li>
+          <li>H. Fourati, N. Manamanni, L. Afilal, and Y. Handrich. Navigation pédestre par fusion de données inertielles et magnétiques : de l'estimation de l'attitude vers le calcul de la position 3D, <em>CIFA</em>, Grenoble, Jul. 2012.</li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Peer-Reviewed National Journals</h3>
+        <ul class="pub-list">
+          <li>H. Fourati and C. Prieur. Navigation magnéto-inertielle - Filtrage de Kalman et intelligence artificielle, <em>Techniques de l'Ingénieur</em>, Sep. 2023.</li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Edited Volumes</h3>
+        <ul class="pub-list">
+          <li>H. Fourati, A. Ben Makhlouf, and O. Naifar. Fractional-order systems and its applications in engineering, <em>MDPI</em>, 234 pages, Apr. 2024.</li>
+          <li>C. Gao, G. Zhao, and H. Fourati. Cooperative localization and navigation: theory, research and practice, <em>CRC Press, Taylor &amp; Francis</em>, 660 pages, Aug. 2019.</li>
+          <li>H. Fourati and D. E. C. Belkhiat. Recent advances on multisensor attitude and heading estimation: fundamental concepts and applications, <em>CRC Press, Taylor &amp; Francis</em>, 580 pages, Aug. 2016.</li>
+          <li>H. Fourati. Multisensor data fusion: from algorithms and architectural design to applications, <em>CRC Press, Taylor &amp; Francis</em>, 663 pages, Aug. 2015.</li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Book Chapters</h3>
+        <ul class="pub-list">
+          <li>H. Fourati, N. Manamanni, L. Afilal, and Y. Handrich. Rigid Body Motions Capturing by Means of Wearable Inertial and Magnetic MEMS Sensors Assembly: From the Reconstitution of the Posture Toward the Dead Reckoning: an Application in Bio-logging, <em>Novel Advances in Microsystems Technologies and Their Applications</em>, CRC Press, Taylor &amp; Francis, pp. 393-409, Jul. 2013.</li>
+          <li>H. Fourati, N. Manamanni, L. Afilal, and Y. Handrich. Rigid Body Motions Capturing by Means of Wearable Inertial and Magnetic MEMS Sensors Assembly: From the Reconstitution of the Posture Toward the Dead Reckoning: an Application in Bio-logging, <em>MEMS: Fundamental Technology and Applications</em>, CRC Press, Taylor &amp; Francis, pp. 149-157, Jun. 2013.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TEACHING ACTIVITIES -->
+    <section id="teaching">
+      <div class="eyebrow">Teaching activities</div>
+      <h1 class="page-title">Teaching activities</h1>
+      <p class="body-text">Since 2011, my teaching activities have taken place mainly at the University Institute of Technology 1 (IUT 1), Electrical Engineering &amp; Industrial Computing Department (GEII), but also in other institutions in Grenoble:</p>
+      <ul class="entry-list">
+        <li>UFR Physique, Ingénierie, Terre, Environnement, Mécanique (PhITEM)</li>
+        <li>Ecole Nationale Supérieure de l'Energie, l'Eau et l'Environnement (Grenoble-INP ENSE3)</li>
+        <li>Polytech (Grenoble-INP)</li>
+      </ul>
+
+      <h2 class="sec-head">Courses</h2>
+      <ul class="entry-list">
+        <li>Continuous Control Systems <span class="meta">— Licence 2 (IUT 1 GEII), Licence 3 (PhITEM EEA)</span></li>
+        <li>Discrete Control Systems <span class="meta">— Licence 2 (IUT 1 GEII), 2nd year Engineering School (Polytech EEI)</span></li>
+        <li>Digital Information Systems <span class="meta">— Licence 1 (IUT 1 GEII)</span></li>
+        <li>Industrial Local Area Networks <span class="meta">— Licence 2 (IUT 1 GEII)</span></li>
+        <li>Mathematics and Software Tools <span class="meta">— Licence 2 (IUT 1 GEII)</span></li>
+        <li>Perception &amp; Multi-Sensor Fusion for State Estimation in Navigation <span class="meta">— Master 2 (MARS), 3rd year Engineering School (ENSE3 ASI)</span></li>
+        <li>Single Input Single Output Feedback Control <span class="meta">— Master 1 (PhITEM EEA)</span></li>
+        <li>Instrumentation Computing <span class="meta">— Licence 1 (IUT 1 MPh)</span></li>
+      </ul>
+
+      <h2 class="sec-head">International courses</h2>
+      <ul class="entry-list">
+        <li>Logic Systems and VHDL Language, Ecole Nationale Supérieure d'Ingénieurs de Tunis (ENSIT), Tunis, Tunisia, Oct. 2019.</li>
+        <li>State Estimation in Inertial Navigation, Ecole Nationale Supérieure d'Ingénieurs de Tunis (ENSIT), Tunis, Tunisia, Oct. 2019.</li>
+        <li>Industrial Local Networks, Satbayev Kazakh National Technical University (KazNTU), Almaty, Kazakhstan, Nov. 2012.</li>
+      </ul>
+    </section>
+
+    <!-- RESPONSABILITIES -->
+    <section id="responsibilities">
+      <div class="eyebrow">Responsabilities</div>
+      <h1 class="page-title">Responsabilities</h1>
+      <p class="body-text">For several years, I have been involved in diverse scientific and teaching activities and have held collective responsibilities across local, national, and international levels within my department, laboratory, and university.</p>
+
+      <h2 class="sec-head">Pedagogical activities and responsibilities</h2>
+      <ul class="entry-list">
+        <li>Member of the national university council (Conseil National des Universités (CNU), 61st Section), 2016-2023.</li>
+        <li>Co-responsible for the Master 2 Systems, Control and Information Technologies (MiSCIT), UFR PhITEM, University Grenoble Alpes, 2024-present.</li>
+        <li>Internship coordinator for 2nd and 3rd year students, GEII Department, IUT 1 Grenoble, 2023-present.</li>
+        <li>Responsible for Personal and Professional Project (PPP) interviews for 2nd year students, GEII Department, IUT 1 Grenoble, 2023-2025.</li>
+        <li>Communication coordinator (High school visits, student fair, etc.), GEII Department, IUT 1 Grenoble, 2017-2023.</li>
+        <li>Co-responsible for student admissions, GEII Department, IUT 1 Grenoble, 2012-2016.</li>
+        <li>Member of the GEII Department council, IUT 1 Grenoble, 2011-2015 and 2018-2024.</li>
+        <li>Member of the ATER (Attaché Temporaire d'Enseignement et de Recherche) recruitment committees, UFR PhITEM, University Grenoble Alpes, 2022-2025.</li>
+        <li>Member of the documentation council (Conseil documentaire), University Grenoble Alpes, 2020-2029.</li>
+        <li>Member of the ITRF (Ingénieurs et personnels Techniques de Recherche et de Formation) recruitment committee, University Savoie Mont Blanc, 2020.</li>
+      </ul>
+
+      <h2 class="sec-head">Research activities and responsibilities</h2>
+      <ul class="entry-list">
+        <li>Co-responsible for the Cyber-Physical Systems (CPS) research axis for LabEx Persyval-lab 2 project, University Grenoble Alpes, 2023-2024.</li>
+        <li>Co-responsible for the Large-Scale Hybrid Systems (LSHS) research axis for LabEx Persyval-lab 3 project, University Grenoble Alpes, 2025-2032.</li>
+        <li>Member of the CDT (Commission de Développement Technologique), INRIA Grenoble, 2022-2025.</li>
+        <li>Associate editor for four peer-reviewed international journals: IEEE Transactions on Control Systems Technology (TCST), 2024-present; IEEE Transactions on Automation Science and Engineering (TASE), 2022-2025; IEEE Sensors Journal (SJ), 2022-2024; Asian Journal of Control (AJC), 2016-2024.</li>
+        <li>Member of five PhD thesis committees as examiner: Alicia Roux (University of Haute-Alsace, France, 2023); Habiba Batti (National Engineering School of Tunis, Tunisia, 2021); Fadoua Taia-Alaoui (University Bretagne Loire, France, 2018); Alexis Nez (University of Poitiers, France, 2017); Christophe Combettes (University Bretagne Loire, France, 2016).</li>
+        <li>Associate editor on the Conference Editorial Board (CEB) of IEEE Control Systems Society (CSS) for two peer-reviewed international conferences: IEEE Conference on Decision and Control (CDC), 2021-2024; IEEE American Control Conference (ACC), 2021-2024.</li>
+        <li>Associate editor on the Conference Editorial Board (CEB) of IEEE Robotics &amp; Automation Society (RAS) for one peer-reviewed international conference: IEEE International Conference on Robotics and Automation (ICRA), 2022-2024.</li>
+        <li>Scientific direction/co-direction of four edited volumes: Fractional-order systems and its applications in engineering, Symmetry, MDPI, Apr. 2024; Cooperative localization and navigation: theory, research and practice, CRC Press, Taylor &amp; Francis, Aug. 2019; Recent advances on multisensor attitude and heading estimation: fundamental concepts and applications, CRC Press, Taylor &amp; Francis, Aug. 2016; Multisensor data fusion: from algorithms and architectural design to applications, CRC Press, Taylor &amp; Francis, Aug. 2015.</li>
+        <li>Co-editor of 7 special issues in peer-reviewed international journals: Fractional-order systems: control theory, engineering applications and advances, Measurement and Control, 2023-2024; Biomedical signals and artificial intelligence towards smart robots control strategies, Frontiers in Neurorobotics, 2023-2024; Learning-based resilient control and security in autonomous systems, Transactions of the Institute of Measurement and Control, vol. 47, no. 8, 2025; Fractional-order systems and their applications in engineering, Symmetry, 2023; Control and automation trends addressing theoretical and applicative aspects, Asian Journal of Control, vol. 23, no. 1, 2021; Recent advances on data fusion, estimation in navigation and control, Asian Journal of Control, vol. 21, no. 4, 2019; Multi-sensor integrated navigation and location-based services applications, International Journal of Distributed Sensor Networks, 2018.</li>
+        <li>Organizer of the invited session "Multi-sensor fusion techniques for state estimation in navigation", IEEE Conference on Decision and Control (CDC), Nice, France, 2019.</li>
+        <li>Co-organizer of the workshop "Modeling, estimation, and control of aerial vehicles", IFAC World Congress (WC), Toulouse, France, 2017.</li>
+        <li>Member of selection committees of 3rd and 5th Kimura Best Paper Awards (KBPA), Asian Journal of Control, 2019 &amp; 2021.</li>
+        <li>Chair of selection committee of Complex Engineering Systems Best Paper Award (CES-BPA), Complex Engineering Systems (CES), 2024.</li>
+        <li>Reviewer of four research projects submitted to national and international funding programs (ANR, BSF, etc.), 2021-2024.</li>
+        <li>Committee member (Publication Chair (PC), Technical Program Committee (TPC), International Program Committee (IPC)) for many peer-reviewed international conferences (IPIN, CoDIT, CCTA, ICCAD, etc.), 2011-present.</li>
+        <li>Reviewer for international peer-reviewed journals and conferences (IPIN, IEEE CDC, ECC, IEEE APSCON, IEEE Sensors Journal, IEEE TIM, IEEE/ASME TMECH, IEEE TCST), 2011-present.</li>
+        <li>Alternate member of the "Conseil De Laboratoire (CDL)", GIPSA-Lab, 2021-2025.</li>
+        <li>Member of scientific committee of the "Fédération de recherche INNOVAtion, Connaissances et Société (FR INNOVACS)", 2019-2024.</li>
+        <li>Member of the "Club des Enseignants et Chercheurs en Electronique, Electrotechnique et Automatique (EEA club)", 2019-present.</li>
+        <li>EEA club correspondent for the 61st Section in Grenoble, 2019-present.</li>
+        <li>Member of the "Groupement de Recherche Modélisation, Analyse, et Conduite des Systèmes Dynamiques (GDR MACS)", 2012-present.</li>
+        <li>Member of the "Société d'Automatique, de Génie Industriel et de Productique (SAGIP)", 2020-present.</li>
+        <li>Member of the Institute of Electrical and Electronics Engineers (IEEE), 2022-present.</li>
+        <li>Member of the board of the International Association of Grey Systems and Uncertainty Analysis (IAGSUA), 2023-present.</li>
+      </ul>
+    </section>
+
+    <!-- OPEN POSITIONS -->
+    <section id="openpositions">
+      <div class="eyebrow">Open positions</div>
+      <h1 class="page-title">Open positions</h1>
+      <p class="body-text">Thank you for your interest in joining our lab and working with me! Research opportunities for graduate and undergraduate students are posted on this page, as and when. You can also contact us spontaneously!</p>
+
+      <h2 class="sec-head">Postdocs</h2>
+      <div class="card">
+        <p style="margin:0 0 8px;"><strong>Topic:</strong> AI-aided state estimation of continuum robots.</p>
+        <p style="margin:0 0 8px;"><strong>Skills:</strong> Robotics for healthcare (very advanced level), Control and estimation theory (advanced level), Artificial intelligence (developing/intermediate level).</p>
+        <p style="margin:0 0 8px;"><strong>Period:</strong> Expected to start in March or April 2026 (for 1 year at least).</p>
+        <p style="margin:0 0 8px;"><strong>Supervisors:</strong> Taha Chikhaoui (TIMC), Hassen Fourati (GIPSA-Lab).</p>
+        <p style="margin:0;color:var(--ink-soft);">If interested, please send your CV to: hassen.fourati@gipsa-lab.fr.</p>
+      </div>
+
+      <h2 class="sec-head">PhD</h2>
+      <p class="body-text" style="font-style:italic;">No open PhD position listed at the moment.</p>
+
+      <h2 class="sec-head">Master</h2>
+      <p class="body-text" style="font-style:italic;">No open Master's position listed at the moment.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var sections = document.querySelectorAll('main > section');
+  var links = document.querySelectorAll('#navlist a');
+  var valid = Array.prototype.map.call(sections, function(s){return s.id;});
+
+  function show(id){
+    if(valid.indexOf(id) === -1){ id = 'home'; }
+    sections.forEach(function(s){ s.classList.toggle('active', s.id === id); });
+    links.forEach(function(a){ a.classList.toggle('active', a.dataset.section === id); });
+  }
+
+  window.addEventListener('hashchange', function(){
+    show(location.hash.replace('#','') || 'home');
+  });
+
+  show(location.hash.replace('#','') || 'home');
+})();
+</script>
+</body>
+</html>
